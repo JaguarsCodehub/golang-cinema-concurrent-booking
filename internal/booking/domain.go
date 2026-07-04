@@ -1,5 +1,17 @@
 package booking
 
+import (
+	"errors"
+	"time"
+)
+
+var (
+	ErrSeatAlreadyBooked = errors.New("seat already booked")
+	ErrSeatNotFound      = errors.New("seat not found")
+	ErrSessionNotFound = errors.New("session not found")
+	ErrPaymentFailed = errors.New("payment failed")
+)
+
 // Booking represents a confirmed seat reservation.
 type Booking struct {
 	ID      string
@@ -7,6 +19,7 @@ type Booking struct {
 	SeatID  string
 	UserID  string
 	Status  string
+	ExpiresAt time.Time
 }
 
 type BookingStore interface {

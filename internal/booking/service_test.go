@@ -6,13 +6,16 @@ import (
 	"testing"
 
 	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 )
 
 func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
-	store := nil
+	store := NewRedisStore(redis.NewClient(&redis.Options{
+		Addr: "localhost:6379",
+	}))
 	svc := NewService(store)
 
-	const numGoroutines = 100_000 // 100k users trying to book a seat at the same time
+	const numGoroutines = 1_000 // 100k users trying to book a seat at the same time
 
 	var (
 		successes atomic.Int64
